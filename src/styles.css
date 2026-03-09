@@ -1,0 +1,128 @@
+/* Add these styles to your existing styles.css */
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Mobile sidebar animations */
+.mobile-sidebar-enter {
+  animation: slideInLeft 0.3s ease;
+}
+
+.mobile-sidebar-exit {
+  animation: slideOutLeft 0.3s ease;
+}
+
+/* Overlay animation */
+.overlay-enter {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  /* Adjust header for mobile */
+  header {
+    padding: 12px 15px !important;
+  }
+  
+  /* Adjust main content for mobile */
+  .main-content {
+    padding: 15px !important;
+  }
+  
+  /* Hide logo text on very small screens */
+  @media (max-width: 480px) {
+    .logo-text {
+      display: none !important;
+    }
+  }
+}
+
+/* Card hover effects for mobile */
+@media (hover: hover) and (pointer: fine) {
+  .hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+    transition: all 0.3s ease;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .touch-target {
+    padding: 12px !important;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for mobile sidebar */
+.mobile-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-sidebar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* Profile Avatar Styles */
+.profile-avatar {
+  transition: all 0.3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.profile-avatar img {
+  transition: all 0.3s ease;
+}
+
+/* Object fit for images */
+.object-fit-cover {
+  object-fit: cover;
+}
+
+/* Camera icon animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.profile-avatar:hover .camera-icon {
+  animation: pulse 1s infinite;
+}
